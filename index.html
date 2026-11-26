@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Latihan Speaking IELTS</title>
+<style>
+:root{
+  --navy:#0b2a5b; --navy2:#123f7d; --blue:#1e6fd9; --blue-soft:#e3edfb;
+  --bg:#eef3fa; --ink:#17233b; --muted:#5b6b82; --line:#d7e0ee;
+  --green:#177245; --red:#c92a2a; --amber:#8a5a00; --amber-bg:#fff4d6;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--navy);color:#fff;padding:20px 16px 16px}
+header .wrap{padding:0}
+header h1{margin:0;font-size:22px;line-height:1.2}
+header p{margin:6px 0 0;font-size:14px;opacity:.88}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 72px}
+.screen{display:none}
+.screen.active{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+h2{margin:0 0 8px;font-size:19px;color:var(--navy)}
+h3{margin:14px 0 6px;font-size:16px;color:var(--navy)}
+.muted{color:var(--muted);font-size:14px}
+.small{font-size:13px}
+.chip{display:inline-block;background:var(--blue-soft);color:var(--navy);font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.mode{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px;margin:10px 0;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.mode:hover,.mode:focus{border-color:var(--blue);outline:none}
+.mode .num{background:var(--navy);color:#fff;font-weight:800;border-radius:10px;min-width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.mode h3{margin:0 0 2px;font-size:17px}
+.mode p{margin:0;color:var(--muted);font-size:14px}
+.mode .tag{margin-left:auto;white-space:nowrap;background:var(--blue-soft);color:var(--navy);font-size:12px;font-weight:700;padding:4px 8px;border-radius:999px}
+.btn{display:block;width:100%;padding:14px 16px;border-radius:12px;border:0;background:var(--blue);color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin:10px 0}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.green{background:var(--green)}
+.btn.small{width:auto;display:inline-block;padding:10px 18px;font-size:14px;margin:6px 6px 6px 0}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.mic-wrap{text-align:center;margin:18px 0 6px}
+.mic{width:96px;height:96px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:42px;cursor:pointer;box-shadow:0 4px 14px rgba(11,42,91,.35)}
+.mic.rec{background:var(--red);animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,42,42,.45)}70%{box-shadow:0 0 0 18px rgba(201,42,42,0)}100%{box-shadow:0 0 0 0 rgba(201,42,42,0)}}
+.mic-label{margin-top:10px;font-size:14px;color:var(--muted)}
+.timer{font-size:46px;font-weight:800;text-align:center;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.1}
+.timer.low{color:var(--red)}
+.timer-sub{text-align:center;color:var(--muted);font-size:13px;margin-top:2px}
+.qtext{font-size:19px;font-weight:600;color:var(--ink);margin:10px 0}
+.qtext-en{font-size:19px}
+.transcript{background:#f7f9fd;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:64px;font-size:16px;white-space:pre-wrap;margin:12px 0}
+.transcript:empty::before{content:"Transkrip jawabanmu akan muncul di sini…";color:var(--muted)}
+textarea{width:100%;min-height:90px;padding:12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:15px;resize:vertical}
+.warn{background:var(--amber-bg);border:1px solid #e8c96a;color:#5c4300;border-radius:10px;padding:12px;font-size:14px;margin:12px 0}
+.note{background:var(--blue-soft);border-radius:10px;padding:12px;font-size:14px;margin:12px 0}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.metric{background:#f7f9fd;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.metric .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.metric .v{font-size:20px;font-weight:800;color:var(--navy)}
+.band-box{text-align:center;background:var(--navy);color:#fff;border-radius:12px;padding:14px;margin:12px 0}
+.band-box .big{font-size:40px;font-weight:800;line-height:1}
+.band-box .lbl{font-size:13px;opacity:.85;margin-top:4px}
+.tips{margin:8px 0;padding-left:20px}
+.tips li{margin:4px 0;font-size:15px}
+.sample{background:#f7f9fd;border-left:4px solid var(--blue);border-radius:0 10px 10px 0;padding:12px;margin:10px 0;font-size:15px}
+.sample .tag-s{font-size:12px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+.hist-item{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:10px 2px;font-size:14px}
+.hist-item:last-child{border-bottom:0}
+.hist-item .b{font-weight:800;color:var(--navy);white-space:nowrap}
+ul.points{margin:6px 0 6px 20px;padding:0}
+ul.points li{margin:5px 0;font-size:16px}
+.progress{height:8px;background:var(--blue-soft);border-radius:99px;overflow:hidden;margin:8px 0}
+.progress > div{height:100%;background:var(--blue);width:0%}
+.empty{color:var(--muted);font-size:14px;padding:8px 0}
+footer{max-width:720px;margin:0 auto;padding:0 16px 24px;color:var(--muted);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🎙️ Latihan Speaking IELTS</h1>
+    <p>Latihan Part 1, 2 &amp; 3 seperti tes asli — dengan transkrip suara, timer, dan penilaian otomatis.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ BERANDA ============ -->
+  <section id="scr-home" class="screen active">
+    <div class="card">
+      <h2>Pilih Mode Latihan</h2>
+      <p class="muted">Setiap sesi memakai soal acak dari bank soal. Jawabanmu ditranskrip otomatis lalu dinilai.</p>
+      <button class="mode" data-part="1">
+        <span class="num">1</span>
+        <span><h3>Part 1 — Interview</h3><p>3 pertanyaan tentang dirimu, hobi, dan kehidupan sehari-hari.</p></span>
+        <span class="tag">±3 mnt</span>
+      </button>
+      <button class="mode" data-part="2">
+        <span class="num">2</span>
+        <span><h3>Part 2 — Cue Card</h3><p>1 menit persiapan, lalu bicara 2 menit tentang satu topik.</p></span>
+        <span class="tag">±3 mnt</span>
+      </button>
+      <button class="mode" data-part="3">
+        <span class="num">3</span>
+        <span><h3>Part 3 — Discussion</h3><p>3 pertanyaan diskusi yang lebih mendalam dan abstrak.</p></span>
+        <span class="tag">±4 mnt</span>
+      </button>
+    </div>
+
+    <div class="card">
+      <h2>Riwayat Latihan</h2>
+      <div id="history-list"></div>
+      <button id="btn-clear-history" class="btn ghost small">Hapus Riwayat</button>
+    </div>
+
+    <div class="card note">
+      <strong>Sebelum mulai:</strong> izinkan akses mikrofon saat browser memintanya. Perekaman suara (SpeechRecognition) paling baik di <strong>Chrome / Edge</strong> di laptop atau HP Android.
+      Di Safari iPhone, transkrip otomatis belum didukung — kamu tetap bisa latihan dengan timer dan mengetik jawaban sendiri.
+    </div>
+  </section>
+
+  <!-- ============ PART 1 & 3 (runner generik) ============ -->
+  <section id="scr-runner" class="screen">
+    <button class="btn ghost small" data-nav="home">← Beranda</button>
+    <div class="card">
+      <div class="chip" id="rn-topic"></div>
+      <div class="muted small" id="rn-progress"></div>
+      <div class="progress"><div id="rn-bar"></div></div>
+      <p class="qtext" id="rn-question"></p>
+      <div class="timer" id="rn-timer">00:00</div>
+      <div class="timer-sub" id="rn-timer-sub">Durasi bicara</div>
+      <div class="mic-wrap">
+        <button id="rn-mic" class="mic" aria-label="Mikrofon">🎤</button>
+        <div class="mic-label" id="rn-mic-label">Ketuk untuk mulai bicara</div>
+      </div>
+      <div id="rn-nosr" class="warn" hidden>
+        ⚠️ Browser ini tidak mendukung transkrip suara otomatis (SpeechRecognition).
+        Kamu tetap bisa latihan: ketuk tombol di bawah untuk menjalankan timer, lalu <strong>ketik jawabanmu</strong> di kotak ini. Penilaian dihitung dari teks yang kamu ketik.
+      </div>
+      <div class="transcript" id="rn-transcript"></div>
+      <textarea id="rn-fallback" hidden placeholder="Ketik jawabanmu di sini (bahasa Inggris)…"></textarea>
+    </div>
+    <div id="rn-feedback"></div>
+    <div id="rn-finish" hidden></div>
+  </section>
+
+  <!-- ============ PART 2 ============ -->
+  <section id="scr-p2" class="screen">
+    <button class="btn ghost small" data-nav="home">← Beranda</button>
+    <div class="card">
+      <div class="chip">Part 2 — Cue Card</div>
+      <h2 id="p2-topic"></h2>
+      <p class="muted small">Bicarakan topik di bawah ini. Kamu harus membahas semua poinnya.</p>
+      <ul class="points" id="p2-points"></ul>
+
+      <div id="p2-prep">
+        <div class="timer" id="p2-prep-timer">01:00</div>
+        <div class="timer-sub">Waktu persiapan</div>
+        <h3>Catatan persiapan (opsional)</h3>
+        <textarea id="p2-notes" placeholder="Tulis ide / kata kunci di sini…"></textarea>
+        <button id="p2-start-speak" class="btn">🎤 Mulai Bicara</button>
+        <button id="p2-skip-prep" class="btn ghost">Lewati Persiapan</button>
+      </div>
+
+      <div id="p2-speak" hidden>
+        <div class="timer" id="p2-speak-timer">02:00</div>
+        <div class="timer-sub">Waktu bicara — usahakan sampai 2 menit</div>
+        <div class="mic-wrap">
+          <button id="p2-mic" class="mic" aria-label="Mikrofon">🎤</button>
+          <div class="mic-label" id="p2-mic-label">Ketuk untuk mulai bicara</div>
+        </div>
+        <div id="p2-nosr" class="warn" hidden>
+          ⚠️ Browser ini tidak mendukung transkrip suara otomatis (SpeechRecognition).
+          Kamu tetap bisa latihan: ketuk tombol di bawah untuk menjalankan timer, lalu <strong>ketik jawabanmu</strong> di kotak ini. Penilaian dihitung dari teks yang kamu ketik.
+        </div>
+        <div class="transcript" id="p2-transcript"></div>
+        <textarea id="p2-fallback" hidden placeholder="Ketik jawabanmu di sini (bahasa Inggris)…"></textarea>
+        <button id="p2-finish" class="btn green">Selesai Bicara</button>
+      </div>
+    </div>
+    <div id="p2-feedback"></div>
+    <div id="p2-next" hidden></div>
+  </section>
+
+</main>
+<footer>
+  Latihan Speaking IELTS V1 — semua data tersimpan lokal di perangkatmu (localStorage).<br>
+  Estimasi band di aplikasi ini <strong>bukan nilai resmi IELTS</strong>.
+</footer>
+
+<script>
+"use strict";
+
+/* ================= BANK SOAL — ditulis sendiri, gaya IELTS asli ================= */
+/* Setiap soal punya contoh jawaban band 9 (2-4 kalimat). */
+
+const P1_TOPICS = [
+{ topic: "Hometown", questions: [
+  { q: "Where is your hometown?",
+    sample: "I'm from Makassar, a port city in South Sulawesi, Indonesia. It's famous for its seafood and its warm, friendly people. I've lived there all my life, and I really love the relaxed pace of life by the sea." },
+  { q: "What do you like most about your hometown?",
+    sample: "What I like most is the food, especially coto Makassar and fresh grilled fish. The city also has beautiful sunsets over the harbour, which I never get tired of. And people there are incredibly welcoming to visitors." },
+  { q: "Has your hometown changed much in recent years?",
+    sample: "Yes, quite a lot, actually. New shopping centres and roads have been built, and the city feels busier than it used to be. On the whole, though, I think the changes have made life more convenient without losing the city's character." }
+]},
+{ topic: "Work and Study", questions: [
+  { q: "Do you work or are you a student?",
+    sample: "I work as a compliance officer at a cement company. My job involves checking that the company follows regulations and internal policies. It's challenging, but I enjoy it because no two days are exactly the same." },
+  { q: "What do you enjoy most about your job or studies?",
+    sample: "What I enjoy most is solving problems with my team. When we find a practical way to fix a compliance issue, it feels really rewarding. I also like that I'm constantly learning new things." },
+  { q: "Would you like to change your job in the future?",
+    sample: "Not really, at least not in the near future. I'm quite happy where I am, although I might like to move into a more senior role eventually. For now, I'm focused on improving my skills and gaining more experience." }
+]},
+{ topic: "Hobbies and Free Time", questions: [
+  { q: "What do you like to do in your free time?",
+    sample: "In my free time, I enjoy reading novels and going for long walks. Reading helps me relax after a busy day at work, and walking keeps me active. I also spend time learning new things online." },
+  { q: "Did your hobbies change since you were a child?",
+    sample: "Yes, quite a bit. As a child, I loved playing football with my friends in the street. These days, I prefer quieter activities like reading and listening to music, mainly because I have less free time." },
+  { q: "Do you prefer spending free time alone or with others?",
+    sample: "It depends on my mood, really. Sometimes I enjoy being on my own with a good book, but I also love spending time with friends over coffee. I think a balance of both is ideal." }
+]},
+{ topic: "Food and Cooking", questions: [
+  { q: "What is your favourite food?",
+    sample: "My favourite food is probably nasi goreng, Indonesian fried rice. It's simple, but the combination of sweet soy sauce, chilli, and a fried egg on top is delicious. I could eat it almost every day." },
+  { q: "Do you enjoy cooking?",
+    sample: "Yes, I do, although I'm not an expert. I usually cook simple dishes at home, and I find it quite relaxing after work. Cooking for friends at the weekend is something I really enjoy." },
+  { q: "Do you prefer eating at home or in restaurants?",
+    sample: "I generally prefer eating at home because it's healthier and cheaper. That said, I love trying new restaurants with friends on special occasions — it's a nice change and a chance to discover new flavours." }
+]},
+{ topic: "Travel", questions: [
+  { q: "Do you like travelling?",
+    sample: "Yes, I love travelling. There's something exciting about discovering new places and meeting people from different cultures. Even a short trip can feel refreshing and give me a new perspective." },
+  { q: "What is the most interesting place you have visited?",
+    sample: "The most interesting place I've visited is probably Yogyakarta. The temples, the art, and the friendly locals made a lasting impression on me. I'd love to go back there one day." },
+  { q: "Do you prefer travelling alone or with others?",
+    sample: "I usually prefer travelling with family or friends because sharing the experience makes it more enjoyable. Travelling alone can be freeing, though — you can follow your own schedule without compromise." }
+]},
+{ topic: "Technology", questions: [
+  { q: "How much time do you spend using technology each day?",
+    sample: "Quite a lot, to be honest — probably several hours a day. I use my phone for work, messaging, and reading the news. In the evenings, I often use my laptop for studying or watching videos." },
+  { q: "What is the most useful piece of technology you own?",
+    sample: "Without doubt, my smartphone. It combines so many things in one device — a phone, a camera, a map, and a library. I honestly don't know how I managed without one." },
+  { q: "Has technology changed the way you work?",
+    sample: "Definitely. Much of my work is now done online, which makes it faster and more flexible. I can access documents and communicate with colleagues from anywhere, which simply wasn't possible ten years ago." }
+]},
+{ topic: "Music", questions: [
+  { q: "What kind of music do you like?",
+    sample: "I enjoy a wide range of music, but I particularly like pop and acoustic songs. They help me relax, and I often listen to them while I'm working or driving. I also enjoy traditional Indonesian music from time to time." },
+  { q: "Do you play any musical instruments?",
+    sample: "No, I don't, unfortunately. I tried to learn the guitar when I was younger, but I gave up because I didn't practise enough. It's something I'd still like to try again one day." },
+  { q: "Has your taste in music changed over the years?",
+    sample: "Yes, it has. When I was a teenager, I mostly listened to loud, energetic music. Now I prefer calmer songs with meaningful lyrics. I suppose my taste has matured as I've got older." }
+]},
+{ topic: "Sport and Exercise", questions: [
+  { q: "Do you enjoy doing sport?",
+    sample: "Yes, I do. I try to exercise a few times a week, usually by walking or playing badminton with friends. It keeps me fit and it's also a great way to relieve stress after work." },
+  { q: "What sports are popular in your country?",
+    sample: "Football is by far the most popular sport in Indonesia, followed by badminton, which we're very proud of internationally. Many people also enjoy jogging and cycling in the mornings." },
+  { q: "Did you do much sport when you were a child?",
+    sample: "Yes, I was quite active as a child. I played football almost every afternoon with my neighbours, and I also cycled everywhere. Those were happy, carefree days." }
+]},
+{ topic: "Daily Routine", questions: [
+  { q: "What does a typical day look like for you?",
+    sample: "A typical day starts early — I wake up around six, have breakfast, and head to the office by eight. After work, I usually study English in the evening, then read for a while before bed. It's a fairly regular routine." },
+  { q: "Do you prefer mornings or evenings?",
+    sample: "I'm definitely a morning person. I feel most energetic and focused in the first few hours of the day. By the evening, I'm usually quite tired, so I prefer quieter activities." },
+  { q: "What part of your day do you enjoy most?",
+    sample: "I enjoy the evening most, when work is finished and I can relax. Having dinner with my family and then reading a good book is the perfect way to end the day." }
+]},
+{ topic: "Weather and Seasons", questions: [
+  { q: "What is the weather like in your hometown?",
+    sample: "My hometown has a tropical climate, so it's warm all year round. There are two main seasons — the dry season and the rainy season. Even in the rainy season, the temperature rarely drops below 25 degrees." },
+  { q: "Do you prefer hot or cold weather?",
+    sample: "I prefer warm weather, mainly because I'm used to it. Cold weather makes me feel sluggish and I have to wear too many layers. That said, I do enjoy a cool breeze in the evening." },
+  { q: "Does the weather affect your mood?",
+    sample: "Yes, to some extent. Sunny days make me feel cheerful and energetic, while long periods of rain can make me feel a bit low. That's why I try to get outside whenever the weather is good." }
+]}
+];
+
+const P2_CARDS = [
+{ topic: "Describe a person who has influenced you in your life.",
+  points: ["Who this person is", "How you know them", "What they have done", "Why they have influenced you"],
+  sample: "The person who has influenced me most is my former English teacher, Mrs. Hartono. I first met her in high school, where she taught me for three years. She never simply gave us answers — she taught us how to think critically and to express our ideas clearly, even when we were afraid of making mistakes. Her patience and encouragement gave me the confidence to speak English in public, and that confidence has shaped both my studies and my career. Even now, whenever I face a difficult task, I remember her advice: take it one step at a time, and don't be afraid to try." },
+{ topic: "Describe a place you like to visit in your free time.",
+  points: ["Where it is", "How often you go there", "What you usually do there", "Why you enjoy visiting it"],
+  sample: "One of my favourite places is a small beach about an hour's drive from my city. I try to go there at least once a month, usually early in the morning when it's quiet. I like to walk along the shore, listen to the waves, and sometimes bring a book to read under a palm tree. What I love most is how peaceful it feels — away from traffic and deadlines, I can finally clear my mind and recharge my energy." },
+{ topic: "Describe a memorable journey you have taken.",
+  points: ["Where you went", "Who you went with", "What you did there", "Why it was memorable"],
+  sample: "The most memorable journey I've taken was a trip to Yogyakarta with my family two years ago. We spent three days exploring the Borobudur temple at sunrise, wandering through traditional markets, and tasting local food. What made it special was not just the beautiful places, but the time we spent together without the distractions of work and phones. It's a trip I still think about often, and I'd love to experience it again." },
+{ topic: "Describe a book you have recently read and enjoyed.",
+  points: ["What the book is", "What it is about", "Why you chose to read it", "Why you enjoyed it"],
+  sample: "A book I recently enjoyed is a novel called 'The Midnight Library', which a friend recommended to me. It tells the story of a woman who gets the chance to live many different versions of her life, and it explores the choices we make and the paths we don't take. I found it both moving and thought-provoking, because it made me reflect on my own decisions. The writing is beautiful, and I finished it in just a few days." },
+{ topic: "Describe a skill you would like to learn.",
+  points: ["What the skill is", "Why you want to learn it", "How you would learn it", "How it would help you"],
+  sample: "A skill I'd really like to learn is playing the piano. I've always admired people who can sit down and play a beautiful melody, and I think music is a wonderful way to express emotions. I would probably start with online lessons and practise for half an hour every day. Learning the piano would not only be enjoyable, but it would also help me relax and improve my concentration." },
+{ topic: "Describe a gift you received that was important to you.",
+  points: ["What the gift was", "Who gave it to you", "When you received it", "Why it was important to you"],
+  sample: "An important gift I received was a watch from my parents when I graduated from university. It wasn't extremely expensive, but it was beautifully made, and they'd saved up for it for months. I wear it almost every day, and it reminds me of their support and of everything I worked for during my studies. For me, its real value is sentimental rather than financial." },
+{ topic: "Describe a healthy habit you have.",
+  points: ["What the habit is", "When you started it", "How you practise it", "How it benefits you"],
+  sample: "A healthy habit I've kept for several years is walking for about thirty minutes every morning before work. I started it when I realised I was sitting at a desk all day and feeling tired all the time. Now it's part of my routine — I listen to a podcast while I walk, which makes it enjoyable rather than a chore. Since I started, I feel more energetic, I sleep better, and I rarely get sick." },
+{ topic: "Describe a time when you helped someone.",
+  points: ["Who you helped", "When and where it happened", "What you did", "How you felt afterwards"],
+  sample: "A time I helped someone was last year, when my neighbour, an elderly lady, fell ill and couldn't go shopping. For two weeks, I bought her groceries and cooked a few simple meals for her. It didn't take much of my time, but it made a real difference to her. Afterwards, I felt genuinely happy — helping others, even in small ways, gives a sense of purpose that's hard to describe." },
+{ topic: "Describe a piece of technology you use every day.",
+  points: ["What it is", "What you use it for", "How long you have used it", "Why it is important to you"],
+  sample: "The piece of technology I use most is my smartphone. I use it for everything — checking work emails, reading the news, navigating with maps, and keeping in touch with family. I've had my current phone for about two years, and it has become almost essential to my daily life. Without it, simple tasks like paying bills or finding an address would take much longer." },
+{ topic: "Describe an important event in your life.",
+  points: ["What the event was", "When and where it happened", "Who was involved", "Why it was important"],
+  sample: "An important event in my life was my university graduation ceremony four years ago. It took place in a large hall, and my whole family was there to celebrate with me. After years of hard work, late nights, and exams, finally holding my degree felt like a huge achievement. It marked the end of one chapter and the beginning of my professional life, and I'll never forget how proud my parents looked that day." },
+{ topic: "Describe a job you would like to have in the future.",
+  points: ["What the job is", "What it involves", "What skills it requires", "Why you would like it"],
+  sample: "A job I'd love to have in the future is teaching English to adults. It would involve preparing lessons, helping students build confidence, and watching them improve over time. The job requires patience, good communication skills, and a genuine interest in other people. I'd enjoy it because I love the English language, and helping others learn it feels meaningful to me." },
+{ topic: "Describe a traditional dish or a meal you have enjoyed.",
+  points: ["What the dish or meal was", "Where you had it", "Who you had it with", "Why you enjoyed it"],
+  sample: "A memorable meal I enjoyed was coto Makassar, a traditional beef soup, which I had at a small family restaurant in my hometown. I went there with my cousins on a Sunday, and the rich, spiced broth with rice cakes was absolutely delicious. What made it special was the atmosphere — the restaurant was simple and crowded, and everyone was clearly enjoying the food. It's the kind of meal that reminds me of home." }
+];
+
+/* Part 3: set ke-i temanya nyambung dengan cue card ke-i di Part 2. */
+const P3_SETS = [
+{ theme: "Role Models & Influence", questions: [
+  { q: "Do you think young people today have good role models?",
+    sample: "I think it depends on where they look. Many young people admire celebrities and influencers, who don't always set the best example. However, there are also teachers, athletes, and community leaders who inspire young people in a positive way. The key is helping young people choose role models for their character, not just their fame." },
+  { q: "How important is it for children to have a role model?",
+    sample: "I believe it's very important. A good role model gives children something to aim for and shows them what is possible with hard work and honesty. Without one, children may struggle to find direction. Of course, parents are usually the first and most powerful role models in a child's life." },
+  { q: "Can a person from history still influence people today?",
+    sample: "Absolutely. Historical figures like scientists, writers, and leaders continue to inspire people through their ideas and achievements. Their stories remind us that one person can change the world. In that sense, influence doesn't disappear when a person dies — it lives on in what they left behind." }
+]},
+{ theme: "Tourism & Local Places", questions: [
+  { q: "Why do people enjoy visiting natural places?",
+    sample: "I think people enjoy natural places because they offer an escape from busy city life. Being surrounded by trees, water, or mountains can be deeply calming. Many people also feel healthier and happier after spending time outdoors, which is why nature tourism is so popular." },
+  { q: "Should governments spend more money on protecting natural areas?",
+    sample: "Yes, I think they should. Natural areas are valuable for the environment, for wildlife, and for people's wellbeing. If they are damaged, it's very difficult — and expensive — to restore them. Spending money on protection now is far cheaper than dealing with the consequences later." },
+  { q: "How has tourism changed in your country in recent years?",
+    sample: "Tourism has grown a lot, especially domestic tourism. More people are exploring their own country, and social media has made even small towns popular destinations. While this brings income to local communities, it also creates challenges, such as litter and overcrowding at famous sites." }
+]},
+{ theme: "Travel & Transport", questions: [
+  { q: "What are the advantages of travelling by public transport?",
+    sample: "The main advantages are cost and convenience. Public transport is usually cheaper than driving, and you don't have to worry about parking or traffic. It's also better for the environment, because one bus or train can carry dozens of people instead of dozens of cars." },
+  { q: "Do you think people will travel more in the future?",
+    sample: "I believe they will. As incomes rise and flights become cheaper, more people can afford to travel. Technology also makes it easier to plan trips and book everything online. However, concerns about climate change might encourage some people to travel more sustainably." },
+  { q: "How can travel benefit young people?",
+    sample: "Travel can be incredibly beneficial for young people because it broadens their horizons. Meeting people from different cultures teaches tolerance and independence. It also builds confidence — navigating a foreign city on your own is a valuable life skill that you can't learn from a textbook." }
+]},
+{ theme: "Reading & Literature", questions: [
+  { q: "Do you think reading is still important in the digital age?",
+    sample: "Yes, I think it's more important than ever. While videos and social media are entertaining, reading develops concentration and deep thinking in a way that short clips cannot. It also expands vocabulary and imagination, which are valuable in almost every area of life." },
+  { q: "Why do some people prefer e-books to printed books?",
+    sample: "E-books are convenient — you can carry hundreds of books on one device, and they're often cheaper. They're also useful when travelling. However, many people still prefer printed books because they enjoy the feeling of turning pages and find screens tiring to read for long periods." },
+  { q: "Should schools encourage children to read more?",
+    sample: "Definitely. Schools should make reading enjoyable rather than a chore, perhaps by letting children choose books they genuinely like. Reading regularly improves academic performance across all subjects, not just language. It's one of the best habits a child can develop." }
+]},
+{ theme: "Learning & Skills", questions: [
+  { q: "Is it better to learn a skill at a young age or as an adult?",
+    sample: "There are advantages to both. Children often learn faster and have more free time, while adults usually have clearer goals and more discipline. In the end, I think motivation matters more than age — anyone can learn a new skill if they practise consistently." },
+  { q: "How has technology changed the way people learn new skills?",
+    sample: "Technology has made learning far more accessible. Anyone with an internet connection can now watch tutorials, take online courses, or practise with apps. This is a huge change from the past, when learning often required expensive classes or a teacher nearby." },
+  { q: "Do you think schools should teach more practical skills?",
+    sample: "Yes, I do. While academic subjects are important, practical skills like cooking, budgeting, and basic first aid are useful throughout life. Teaching them at school would help young people become more independent. A balance between academic and practical education would be ideal." }
+]},
+{ theme: "Giving & Celebrations", questions: [
+  { q: "Why do people give gifts?",
+    sample: "People give gifts mainly to show love, gratitude, or respect. A gift is a way of saying 'I'm thinking of you' without words. In many cultures, giving is also a social tradition, especially during festivals and celebrations." },
+  { q: "Is it better to give an expensive gift or a thoughtful one?",
+    sample: "I think a thoughtful gift is far better. An expensive gift can feel impersonal, while a thoughtful one shows that you really know the person. Often, the most memorable gifts are simple things chosen with care, or even something handmade." },
+  { q: "How have gift-giving traditions changed in recent years?",
+    sample: "In recent years, many people have started giving experiences rather than objects — like a dinner or a trip. Online shopping has also made it easier to send gifts to people far away. However, the basic idea hasn't changed: it's still about showing that you care." }
+]},
+{ theme: "Health & Lifestyle", questions: [
+  { q: "Why do some people find it difficult to stay healthy?",
+    sample: "Many people find it difficult because of busy schedules and easy access to unhealthy food. Long working hours leave little time for exercise, and fast food is often cheaper and more convenient than cooking. Changing habits also requires willpower, which isn't easy when you're already tired." },
+  { q: "Should governments do more to encourage healthy living?",
+    sample: "Yes, I think they should. Governments could invest in parks and sports facilities, run public health campaigns, and tax sugary drinks. Prevention is much cheaper than treating illness, and a healthier population benefits the whole economy." },
+  { q: "Is modern life making people less healthy?",
+    sample: "In some ways, yes. People sit more, stare at screens for hours, and often sleep less than they should. On the other hand, modern life also brings better medicine and more information about health. The challenge is using that knowledge to make better daily choices." }
+]},
+{ theme: "Helping Others & Community", questions: [
+  { q: "Why is it important to help others in the community?",
+    sample: "Helping others builds stronger, kinder communities. When people support each other, everyone feels safer and more connected. It also sets a good example for children, who learn that caring for others is a normal part of life." },
+  { q: "Should helping others be voluntary or encouraged by schools and employers?",
+    sample: "I think a combination works best. Voluntary help is the most genuine, but schools and employers can introduce people to volunteering and show them how rewarding it is. Once people experience it, many continue on their own." },
+  { q: "Do you think people today are more or less helpful than in the past?",
+    sample: "It's hard to say. In some ways, modern life makes people busier and more focused on themselves. But we also see amazing generosity — for example, during disasters, strangers often come together to help. I think the willingness to help is still there; people just need the opportunity." }
+]},
+{ theme: "Technology & Daily Life", questions: [
+  { q: "How has technology changed the way people communicate?",
+    sample: "Technology has completely transformed communication. We can now message anyone, anywhere, instantly and almost for free. However, some people argue that face-to-face conversation has suffered, because it's easier to send a text than to have a real conversation." },
+  { q: "Are people too dependent on their smartphones?",
+    sample: "I think many people are, yes. Smartphones are useful, but some people check them constantly, even during meals or conversations. This can harm relationships and concentration. The key is to use technology as a tool, rather than letting it control us." },
+  { q: "What technology do you think will be most important in the future?",
+    sample: "I believe artificial intelligence will be the most important, because it will affect almost every industry, from healthcare to education. It could help doctors diagnose diseases earlier and teachers personalise lessons. The challenge will be using it responsibly and making sure it benefits everyone." }
+]},
+{ theme: "Life Events & Milestones", questions: [
+  { q: "Why do people celebrate important events in life?",
+    sample: "People celebrate important events to mark a meaningful moment and share their happiness with others. Celebrations also strengthen relationships, because they bring family and friends together. In many cultures, they are also a way of honouring tradition." },
+  { q: "How have celebrations changed in modern society?",
+    sample: "Celebrations have become larger and more commercial in many places, with people spending more money on parties and decorations. Social media has also changed things — people now share their celebrations online. Despite that, the core purpose remains the same: to enjoy a special moment with loved ones." },
+  { q: "Is it important to remember the past?",
+    sample: "Yes, I think it is. Remembering the past helps us learn from our mistakes and appreciate how far we've come. It also connects us to our family history and cultural roots. Of course, we shouldn't live in the past — but we shouldn't forget it either." }
+]},
+{ theme: "Work & Careers", questions: [
+  { q: "What makes a job satisfying?",
+    sample: "I think a satisfying job is one where you feel valued and see the results of your work. A good salary matters, but so do supportive colleagues, opportunities to learn, and a sense of purpose. When those things come together, people are usually happy in their work." },
+  { q: "Is job security more important than a high salary?",
+    sample: "It depends on the person and their situation. For someone with a family to support, job security may matter more. For a young person with fewer responsibilities, a higher salary — or more interesting work — might be the priority. Ideally, people want both, but they often have to choose." },
+  { q: "How will the world of work change in the future?",
+    sample: "I think automation and artificial intelligence will change many jobs, removing repetitive tasks but also creating new roles. Remote work will probably become more common, giving people more flexibility. Workers will need to keep learning throughout their careers to stay relevant." }
+]},
+{ theme: "Food & Culture", questions: [
+  { q: "Why is food an important part of culture?",
+    sample: "Food is important because it carries history and identity. Traditional dishes tell the story of a place — its ingredients, its climate, and its people. Sharing a meal is also one of the most basic ways people connect with each other." },
+  { q: "How has globalisation affected traditional food?",
+    sample: "Globalisation has made food from all over the world available almost everywhere, which is exciting. However, it has also meant that some traditional dishes are disappearing, especially among young people who prefer fast food. I think it's important to protect local food traditions while still enjoying international cuisine." },
+  { q: "Do you think people eat more healthily than in the past?",
+    sample: "It's mixed. On one hand, people know more about nutrition than ever before, and healthy options are widely available. On the other hand, processed food and sugary drinks are everywhere, and many people eat them regularly. Overall, I'd say awareness has improved, but actual habits haven't always followed." }
+]}
+];
+
+/* ================= UTIL ================= */
+const $ = (id) => document.getElementById(id);
+const HIST_KEY = "ielts_speaking_history_v1";
+const SRClass = (window.SpeechRecognition || window.webkitSpeechRecognition);
+const SR_OK = !!SRClass;
+
+function fmtTime(sec){
+  sec = Math.max(0, Math.round(sec));
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+function escHtml(s){
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+  $(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+/* ================= PEREKAM SUARA (Web Speech API) ================= */
+const rec = {
+  obj: null, want: false, finalText: "", interimText: "",
+  startTs: 0, accMs: 0, timerId: null, onTick: null, errMsg: ""
+};
+function recReset(){
+  rec.obj = null; rec.want = false; rec.finalText = ""; rec.interimText = "";
+  rec.startTs = 0; rec.accMs = 0; rec.errMsg = "";
+  stopRecTimer();
+}
+function recElapsedMs(){
+  return rec.accMs + (rec.want ? (Date.now() - rec.startTs) : 0);
+}
+function recElapsedSec(){ return recElapsedMs() / 1000; }
+function recTranscript(){
+  return (rec.finalText + " " + rec.interimText).trim().replace(/\s+/g, " ");
+}
+function startRecTimer(){
+  stopRecTimer();
+  rec.timerId = setInterval(() => { if (rec.onTick) rec.onTick(recElapsedSec()); }, 250);
+}
+function stopRecTimer(){
+  if (rec.timerId){ clearInterval(rec.timerId); rec.timerId = null; }
+}
+function recStart(){
+  if (!SR_OK) return false;
+  try {
+    const r = new SRClass();
+    r.lang = "en-US";
+    r.continuous = true;
+    r.interimResults = true;
+    r.onresult = (e) => {
+      let interim = "";
+      for (let i = e.resultIndex; i < e.results.length; i++){
+        const res = e.results[i];
+        if (res.isFinal) rec.finalText += res[0].transcript + " ";
+        else interim += res[0].transcript;
+      }
+      rec.interimText = interim;
+      if (rec.onTranscript) rec.onTranscript();
+    };
+    r.onend = () => {
+      // Chrome berhenti sendiri saat jeda sunyi — nyalakan lagi selama masih merekam.
+      if (rec.want){
+        try { r.start(); } catch (err) { rec.want = false; }
+      }
+    };
+    r.onerror = (e) => {
+      if (e.error === "not-allowed" || e.error === "service-not-allowed"){
+        rec.want = false;
+        rec.errMsg = "Izin mikrofon ditolak. Izinkan akses mikrofon di browser, lalu coba lagi — atau gunakan mode ketik.";
+        if (rec.onError) rec.onError(rec.errMsg);
+      } else if (e.error === "network"){
+        rec.errMsg = "Transkrip butuh koneksi internet. Periksa koneksimu, atau gunakan mode ketik.";
+        if (rec.onError) rec.onError(rec.errMsg);
+      }
+      // "no-speech" dan "aborted" diabaikan.
+    };
+    rec.obj = r;
+    rec.want = true;
+    rec.startTs = Date.now();
+    r.start();
+    startRecTimer();
+    return true;
+  } catch (err){
+    rec.want = false;
+    return false;
+  }
+}
+function recStop(){
+  rec.want = false;
+  if (rec.obj){ try { rec.obj.stop(); } catch (err) {} }
+  if (rec.startTs) rec.accMs += Date.now() - rec.startTs;
+  rec.startTs = 0;
+  stopRecTimer();
+}
+
+/* ================= ANALISIS JAWABAN ================= */
+function analyseAnswer(text, durSec, targetWords){
+  const clean = (text || "").trim();
+  const words = clean ? clean.split(/\s+/).filter(Boolean) : [];
+  const n = words.length;
+  const minutes = durSec > 0 ? durSec / 60 : 0;
+  const wpm = minutes > 0 && n > 0 ? Math.round(n / minutes) : 0;
+  const lower = clean.toLowerCase();
+  const fillerPlain = (lower.match(/\b(um|uh|erm|er)\b/g) || []).length;
+  const fillerYouKnow = (lower.match(/\byou know\b/g) || []).length;
+  // "like" dihitung sebagai filler hanya bila dipakai seperti pengisi (diapit koma / di awal klausa).
+  const fillerLike = (lower.match(/,\s*like\b|\blike,/g) || []).length;
+  const fillers = fillerPlain + fillerYouKnow + fillerLike;
+  const fillerRate = n > 0 ? fillers / n : 0;
+  const normWords = words.map(w => w.toLowerCase().replace(/[^a-z']/g, "")).filter(Boolean);
+  const uniqueRatio = normWords.length ? (new Set(normWords).size / normWords.length) : 0;
+
+  // Estimasi band kasar (4.0–9.0, kelipatan 0.5) — BUKAN nilai resmi.
+  let band = 5.0;
+  if (n === 0) band = 4.0;
+  else {
+    if (n >= targetWords * 0.8) band += 1.0;
+    else if (n >= targetWords * 0.5) band += 0.5;
+    else if (n < targetWords * 0.25) band -= 0.5;
+    if (wpm >= 120 && wpm <= 160) band += 0.5;
+    else if (wpm < 80 || wpm > 200) band -= 0.5;
+    if (fillerRate <= 0.02) band += 0.5;
+    else if (fillerRate > 0.08) band -= 0.5;
+    if (uniqueRatio >= 0.60) band += 0.5;
+    else if (uniqueRatio < 0.35) band -= 0.5;
+    band = Math.max(4.0, Math.min(9.0, Math.round(band * 2) / 2));
+  }
+
+  const tips = [];
+  if (n === 0){
+    tips.push("Tidak ada jawaban yang terekam. Pastikan mikrofon aktif dan kamu bicara cukup keras, atau ketik jawabanmu di kotak teks.");
+  } else {
+    if (n < targetWords * 0.5) tips.push("Jawabanmu agak pendek. Coba tambahkan 1 contoh atau 1 alasan agar jawaban lebih berkembang.");
+    if (fillerRate > 0.05) tips.push("Kurangi kata pengisi seperti “um” dan “uh” — diam sejenak lebih baik daripada mengisi dengan filler.");
+    if (wpm > 0 && wpm < 100) tips.push("Kecepatan bicaramu agak lambat. Coba bicara sedikit lebih mengalir, seperti sedang bercerita ke teman.");
+    if (wpm > 180) tips.push("Kamu bicara sangat cepat. Perlambat sedikit supaya pengucapan tetap jelas.");
+    if (uniqueRatio < 0.45 && n >= 20) tips.push("Coba variasikan kosakatamu — hindari mengulang kata yang sama berkali-kali.");
+    if (tips.length === 0) tips.push("Bagus! Jawabanmu sudah mengalir. Tantangan berikutnya: selipkan 1 idiom atau collocation alami.");
+    if (tips.length === 1) tips.push("Untuk naik level: tambahkan contoh spesifik — contoh membuat jawaban terasa meyakinkan.");
+  }
+  return { words: n, wpm, fillers, fillerRate, uniqueRatio, band, tips: tips.slice(0, 2), durationSec: Math.round(durSec) };
+}
+
+function feedbackHTML(a, sample, qLabel){
+  const pct = Math.round(a.uniqueRatio * 100);
+  const fillerPct = Math.round(a.fillerRate * 100);
+  return '' +
+  '<div class="card">' +
+    '<h2>Penilaian — ' + escHtml(qLabel) + '</h2>' +
+    '<div class="band-box"><div class="big">Band ' + a.band.toFixed(1) + '</div>' +
+    '<div class="lbl">Estimasi kasar — <strong>bukan nilai resmi IELTS</strong></div></div>' +
+    '<div class="metrics">' +
+      '<div class="metric"><div class="k">Durasi bicara</div><div class="v">' + fmtTime(a.durationSec) + '</div></div>' +
+      '<div class="metric"><div class="k">Jumlah kata</div><div class="v">' + a.words + '</div></div>' +
+      '<div class="metric"><div class="k">Kecepatan</div><div class="v">' + a.wpm + ' <span style="font-size:13px">kata/mnt</span></div></div>' +
+      '<div class="metric"><div class="k">Filler (um, uh, …)</div><div class="v">' + a.fillers + ' <span style="font-size:13px">(' + fillerPct + '%)</span></div></div>' +
+      '<div class="metric"><div class="k">Rasio kata unik</div><div class="v">' + pct + '%</div></div>' +
+      '<div class="metric"><div class="k">Target kata</div><div class="v">' + a.targetWords + '</div></div>' +
+    '</div>' +
+    '<h3>Tips untukmu</h3>' +
+    '<ul class="tips">' + a.tips.map(t => '<li>' + escHtml(t) + '</li>').join("") + '</ul>' +
+    '<button class="btn ghost small" onclick="this.nextElementSibling.hidden = !this.nextElementSibling.hidden; this.textContent = this.nextElementSibling.hidden ? \'Lihat contoh jawaban\' : \'Sembunyikan contoh jawaban\';">Lihat contoh jawaban</button>' +
+    '<div class="sample" hidden><div class="tag-s">Contoh jawaban band 9</div>' + escHtml(sample) + '</div>' +
+  '</div>';
+}
+
+/* ================= RIWAYAT (localStorage) ================= */
+function loadHistory(){
+  try { return JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); }
+  catch (e){ return []; }
+}
+function saveSession(partLabel, topicLabel, durationSec, band){
+  const h = loadHistory();
+  h.unshift({ date: new Date().toISOString(), part: partLabel, topic: topicLabel, durationSec: Math.round(durationSec), band: band });
+  try { localStorage.setItem(HIST_KEY, JSON.stringify(h.slice(0, 30))); } catch (e) {}
+  renderHistory();
+}
+function renderHistory(){
+  const list = $("history-list");
+  const h = loadHistory();
+  if (!h.length){
+    list.innerHTML = '<p class="empty">Belum ada latihan. Selesaikan satu sesi Part 1, 2, atau 3 untuk melihat riwayatmu di sini.</p>';
+    return;
+  }
+  list.innerHTML = h.map(item => {
+    const d = new Date(item.date);
+    const tgl = d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) +
+      " " + d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    return '<div class="hist-item"><div><strong>' + escHtml(item.part) + '</strong> — ' + escHtml(item.topic) +
+      '<br><span class="muted small">' + tgl + ' · ' + fmtTime(item.durationSec) + '</span></div>' +
+      '<div class="b">Band ' + Number(item.band).toFixed(1) + '</div></div>';
+  }).join("");
+}
+
+/* ================= RUNNER PART 1 & PART 3 ================= */
+const runner = {
+  partLabel: "", topicLabel: "", questions: [], idx: 0,
+  answers: [], targetWords: 50, onFinish: null, recording: false, isFallback: false
+};
+
+function startRunner(cfg){
+  runner.partLabel = cfg.partLabel;
+  runner.topicLabel = cfg.topicLabel;
+  runner.questions = cfg.questions;
+  runner.idx = 0;
+  runner.answers = [];
+  runner.targetWords = cfg.targetWords;
+  runner.onFinish = cfg.onFinish || null;
+  runner.recording = false;
+  runner.isFallback = !SR_OK;
+  $("rn-finish").hidden = true;
+  $("rn-finish").innerHTML = "";
+  $("rn-feedback").innerHTML = "";
+  showScreen("scr-runner");
+  showRunnerQuestion(0);
+}
+
+function showRunnerQuestion(i){
+  const q = runner.questions[i];
+  $("rn-topic").textContent = runner.partLabel + " — " + runner.topicLabel;
+  $("rn-progress").textContent = "Pertanyaan " + (i + 1) + " dari " + runner.questions.length;
+  $("rn-bar").style.width = ((i) / runner.questions.length * 100) + "%";
+  $("rn-question").textContent = q.q;
+  $("rn-timer").textContent = "00:00";
+  $("rn-timer").classList.remove("low");
+  $("rn-transcript").textContent = "";
+  $("rn-fallback").value = "";
+  $("rn-fallback").hidden = !runner.isFallback;
+  $("rn-nosr").hidden = SR_OK;
+  const mic = $("rn-mic");
+  mic.classList.remove("rec");
+  mic.textContent = "🎤";
+  $("rn-mic-label").textContent = runner.isFallback
+    ? "Ketuk untuk menjalankan timer, lalu ketik jawabanmu"
+    : "Ketuk untuk mulai bicara";
+  $("rn-feedback").innerHTML = "";
+  recReset();
+  rec.onTick = (sec) => { $("rn-timer").textContent = fmtTime(sec); };
+  rec.onTranscript = () => { $("rn-transcript").textContent = recTranscript(); };
+  rec.onError = (msg) => { $("rn-mic-label").textContent = msg; };
+}
+
+function runnerToggleMic(){
+  if (!runner.recording){
+    recReset();
+    runner.recording = true;
+    $("rn-mic").classList.add("rec");
+    $("rn-mic-label").textContent = "Merekam… ketuk lagi untuk berhenti";
+    if (SR_OK){
+      const ok = recStart();
+      if (!ok){
+        $("rn-mic-label").textContent = "Mikrofon gagal dimulai. Periksa izin mikrofon, atau gunakan mode ketik di bawah.";
+        $("rn-fallback").hidden = false;
+        runner.isFallback = true;
+      }
+    }
+    if (runner.isFallback){ rec.startTs = Date.now(); startRecTimer(); }
+  } else {
+    runner.recording = false;
+    recStop();
+    $("rn-mic").classList.remove("rec");
+    finishRunnerAnswer();
+  }
+}
+
+function finishRunnerAnswer(){
+  const q = runner.questions[runner.idx];
+  const text = runner.isFallback ? $("rn-fallback").value : recTranscript();
+  const dur = recElapsedSec();
+  const a = analyseAnswer(text, dur, runner.targetWords);
+  a.targetWords = runner.targetWords;
+  runner.answers.push(a);
+  $("rn-mic-label").textContent = "Jawaban selesai — lihat penilaian di bawah.";
+  const last = runner.idx === runner.questions.length - 1;
+  const fb = document.createElement("div");
+  fb.innerHTML = feedbackHTML(a, q.sample, "Pertanyaan " + (runner.idx + 1)) +
+    '<button class="btn" id="rn-next-btn">' + (last ? "Selesai & Simpan Sesi" : "Pertanyaan Berikutnya →") + "</button>";
+  $("rn-feedback").innerHTML = "";
+  $("rn-feedback").appendChild(fb);
+  $("rn-next-btn").addEventListener("click", () => {
+    if (!last){
+      runner.idx++;
+      showRunnerQuestion(runner.idx);
+    } else {
+      finishRunnerSession();
+    }
+  });
+  window.scrollTo(0, document.body.scrollHeight);
+}
+
+function finishRunnerSession(){
+  const totalDur = runner.answers.reduce((s, a) => s + a.durationSec, 0);
+  const avgBand = Math.round((runner.answers.reduce((s, a) => s + a.band, 0) / runner.answers.length) * 2) / 2;
+  saveSession(runner.partLabel, runner.topicLabel, totalDur, avgBand);
+  const fin = $("rn-finish");
+  fin.hidden = false;
+  fin.innerHTML = '<div class="card"><h2>Sesi Selesai 🎉</h2>' +
+    '<p><strong>' + escHtml(runner.partLabel) + ' — ' + escHtml(runner.topicLabel) + '</strong></p>' +
+    '<p>Total durasi bicara: <strong>' + fmtTime(totalDur) + '</strong><br>' +
+    'Rata-rata estimasi band: <strong>Band ' + avgBand.toFixed(1) + '</strong> <span class="muted small">(estimasi, bukan nilai resmi)</span></p>' +
+    '<button class="btn" id="rn-again">Latihan Lagi (Topik Acak)</button>' +
+    '<button class="btn ghost" id="rn-home">Kembali ke Beranda</button></div>';
+  $("rn-feedback").innerHTML = "";
+  if (runner.onFinish){
+    const extra = document.createElement("div");
+    extra.innerHTML = '<button class="btn green" id="rn-continue">Lanjut ke Part 3 — Topik yang Sama →</button>';
+    fin.querySelector(".card").insertBefore(extra, fin.querySelector("#rn-again"));
+    $("rn-continue").addEventListener("click", runner.onFinish);
+  }
+  $("rn-again").addEventListener("click", () => {
+    if (runner.partLabel === "Part 1") startPart1();
+    else startPart3(null);
+  });
+  $("rn-home").addEventListener("click", () => { renderHistory(); showScreen("scr-home"); });
+  window.scrollTo(0, document.body.scrollHeight);
+}
+
+/* ================= PART 1 ================= */
+function startPart1(){
+  const t = P1_TOPICS[Math.floor(Math.random() * P1_TOPICS.length)];
+  startRunner({
+    partLabel: "Part 1", topicLabel: t.topic,
+    questions: t.questions, targetWords: 50, onFinish: null
+  });
+}
+
+/* ================= PART 3 ================= */
+function startPart3(setIndex){
+  const i = (setIndex === null || setIndex === undefined)
+    ? Math.floor(Math.random() * P3_SETS.length) : setIndex;
+  const s = P3_SETS[i];
+  startRunner({
+    partLabel: "Part 3", topicLabel: s.theme,
+    questions: s.questions, targetWords: 70, onFinish: null
+  });
+}
+
+/* ================= PART 2 ================= */
+const p2 = { cardIndex: 0, prepLeft: 60, prepId: null, speakLeft: 120, speakId: null, recording: false, isFallback: false, answer: null };
+
+function startPart2(){
+  p2.cardIndex = Math.floor(Math.random() * P2_CARDS.length);
+  p2.isFallback = !SR_OK;
+  p2.recording = false;
+  p2.answer = null;
+  const c = P2_CARDS[p2.cardIndex];
+  $("p2-topic").textContent = c.topic;
+  $("p2-points").innerHTML = c.points.map(pt => "<li>" + escHtml(pt) + "</li>").join("");
+  $("p2-notes").value = "";
+  $("p2-feedback").innerHTML = "";
+  $("p2-next").hidden = true;
+  $("p2-next").innerHTML = "";
+  $("p2-prep").hidden = false;
+  $("p2-speak").hidden = true;
+  $("p2-transcript").textContent = "";
+  $("p2-fallback").value = "";
+  $("p2-fallback").hidden = !p2.isFallback;
+  $("p2-nosr").hidden = SR_OK;
+  showScreen("scr-p2");
+  startPrepTimer();
+}
+
+function startPrepTimer(){
+  p2.prepLeft = 60;
+  $("p2-prep-timer").textContent = "01:00";
+  $("p2-prep-timer").classList.remove("low");
+  clearInterval(p2.prepId);
+  p2.prepId = setInterval(() => {
+    p2.prepLeft--;
+    $("p2-prep-timer").textContent = fmtTime(p2.prepLeft);
+    if (p2.prepLeft <= 10) $("p2-prep-timer").classList.add("low");
+    if (p2.prepLeft <= 0){
+      clearInterval(p2.prepId);
+      $("p2-prep-timer").textContent = "00:00";
+      $("p2-start-speak").textContent = "⏰ Waktu Habis — Mulai Bicara";
+    }
+  }, 1000);
+}
+
+function startP2Speak(){
+  clearInterval(p2.prepId);
+  $("p2-prep").hidden = true;
+  $("p2-speak").hidden = false;
+  $("p2-speak-timer").textContent = "02:00";
+  $("p2-speak-timer").classList.remove("low");
+  $("p2-mic").classList.remove("rec");
+  $("p2-mic-label").textContent = p2.isFallback
+    ? "Ketuk untuk menjalankan timer, lalu ketik jawabanmu"
+    : "Ketuk untuk mulai bicara";
+  recReset();
+  rec.onTick = (sec) => { /* durasi bicara dicatat terpisah oleh countdown */ };
+  rec.onTranscript = () => { $("p2-transcript").textContent = recTranscript(); };
+  rec.onError = (msg) => { $("p2-mic-label").textContent = msg; };
+  p2.speakLeft = 120;
+  p2.countdownStarted = false;
+  clearInterval(p2.speakId);
+  $("p2-speak-timer").textContent = "02:00";
+}
+
+function startP2Countdown(){
+  if (p2.countdownStarted) return;
+  p2.countdownStarted = true;
+  clearInterval(p2.speakId);
+  p2.speakId = setInterval(() => {
+    p2.speakLeft--;
+    $("p2-speak-timer").textContent = fmtTime(p2.speakLeft);
+    if (p2.speakLeft <= 15) $("p2-speak-timer").classList.add("low");
+    if (p2.speakLeft <= 0){
+      clearInterval(p2.speakId);
+      finishP2Answer(true);
+    }
+  }, 1000);
+}
+
+function p2ToggleMic(){
+  if (!p2.recording){
+    recReset();
+    p2.recording = true;
+    startP2Countdown();
+    $("p2-mic").classList.add("rec");
+    $("p2-mic-label").textContent = "Merekam… ketuk lagi untuk berhenti";
+    if (SR_OK){
+      const ok = recStart();
+      if (!ok){
+        $("p2-mic-label").textContent = "Mikrofon gagal dimulai. Periksa izin mikrofon, atau gunakan mode ketik di bawah.";
+        $("p2-fallback").hidden = false;
+        p2.isFallback = true;
+      }
+    }
+    if (p2.isFallback){ rec.startTs = Date.now(); startRecTimer(); }
+  } else {
+    p2.recording = false;
+    recStop();
+    $("p2-mic").classList.remove("rec");
+    $("p2-mic-label").textContent = "Rekaman berhenti.";
+  }
+}
+
+function finishP2Answer(auto){
+  if (p2.recording){ p2.recording = false; recStop(); $("p2-mic").classList.remove("rec"); }
+  clearInterval(p2.speakId);
+  const c = P2_CARDS[p2.cardIndex];
+  const text = p2.isFallback ? $("p2-fallback").value : recTranscript();
+  const dur = recElapsedSec();
+  const a = analyseAnswer(text, dur, 180);
+  a.targetWords = 180;
+  if (dur < 60 && a.words > 0) a.tips.unshift("Kamu baru bicara kurang dari 1 menit. Manfaatkan penuh 2 menit dengan mengembangkan tiap poin cue card.");
+  a.tips = a.tips.slice(0, 2);
+  p2.answer = a;
+  saveSession("Part 2", c.topic, dur, a.band);
+  const fb = document.createElement("div");
+  fb.innerHTML = feedbackHTML(a, c.sample, "Part 2 — Cue Card");
+  $("p2-feedback").innerHTML = "";
+  $("p2-feedback").appendChild(fb);
+  const nx = $("p2-next");
+  nx.hidden = false;
+  nx.innerHTML = '<div class="card"><h2>Bagus! Sesi Part 2 selesai 🎉</h2>' +
+    '<p class="muted">Part 3 memakai tema yang sama dengan cue card ini: <strong>' + escHtml(P3_SETS[p2.cardIndex].theme) + '</strong></p>' +
+    '<button class="btn green" id="p2-to-p3">Lanjut ke Part 3 — Topik yang Sama →</button>' +
+    '<button class="btn" id="p2-again">Cue Card Acak Lainnya</button>' +
+    '<button class="btn ghost" id="p2-home">Kembali ke Beranda</button></div>';
+  $("p2-to-p3").addEventListener("click", () => startPart3(p2.cardIndex));
+  $("p2-again").addEventListener("click", startPart2);
+  $("p2-home").addEventListener("click", () => { renderHistory(); showScreen("scr-home"); });
+  window.scrollTo(0, document.body.scrollHeight);
+}
+
+/* ================= NAVIGASI & INIT ================= */
+document.querySelectorAll(".mode").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const part = btn.getAttribute("data-part");
+    if (part === "1") startPart1();
+    else if (part === "2") startPart2();
+    else startPart3(null);
+  });
+});
+document.querySelectorAll("[data-nav='home']").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (runner.recording){ runner.recording = false; recStop(); }
+    if (p2.recording){ p2.recording = false; recStop(); }
+    clearInterval(p2.prepId); clearInterval(p2.speakId);
+    renderHistory(); showScreen("scr-home");
+  });
+});
+$("rn-mic").addEventListener("click", runnerToggleMic);
+$("p2-mic").addEventListener("click", p2ToggleMic);
+$("p2-start-speak").addEventListener("click", startP2Speak);
+$("p2-skip-prep").addEventListener("click", startP2Speak);
+$("p2-finish").addEventListener("click", () => finishP2Answer(false));
+$("btn-clear-history").addEventListener("click", () => {
+  if (confirm("Hapus semua riwayat latihan?")){
+    try { localStorage.removeItem(HIST_KEY); } catch (e) {}
+    renderHistory();
+  }
+});
+renderHistory();
+</script>
+</body>
+</html>
